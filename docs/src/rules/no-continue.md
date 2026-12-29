@@ -21,7 +21,7 @@ for(i = 0; i < 10; i++) {
 
 ## Rule Details
 
-This rule disallows `continue` statements.
+This rule disallows `continue` statements in all loops (`for`, `for-in`, `for-of`, `while`, and `do-while`), whether labeled or unlabeled.
 
 Examples of **incorrect** code for this rule:
 
@@ -39,6 +39,14 @@ for(i = 0; i < 10; i++) {
     }
 
     sum += i;
+}
+
+for (const item of items) {
+    if (!item) {
+        continue;
+    }
+
+    process(item);
 }
 ```
 
@@ -78,6 +86,14 @@ for(i = 0; i < 10; i++) {
        sum += i;
     }
 }
+
+for(i = 0; i < 10; i++) {
+    if(i >= 5) {
+        break;
+    }
+
+    sum += i;
+}
 ```
 
 :::
@@ -85,6 +101,10 @@ for(i = 0; i < 10; i++) {
 ## Options
 
 This rule has no options.
+
+## When Not To Use It
+
+If you intentionally use `continue` statements, such as guard clauses that skip the rest of a loop iteration to avoid deeply nested conditionals, you can disable this rule.
 
 ## Compatibility
 
